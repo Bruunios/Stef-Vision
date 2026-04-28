@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0A0A0A; font-family: 'DM Sans', sans-serif; }
+  nav { display: flex; align-items: center; justify-content: space-between; padding: 0 24px; height: 60px; background: rgba(10,10,10,0.95); border-bottom: 1px solid rgba(255,255,255,0.07); backdrop-filter: blur(12px); }
+  .logo { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 800; color: #fff; letter-spacing: -0.01em; }
+  .logo span { color: #D4182A; }
+  .links { display: flex; gap: 28px; }
+  .links a { font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.55); text-decoration: none; letter-spacing: 0.02em; transition: color 0.15s; }
+  .links a:hover, .links a.active { color: #fff; }
+  .links a.active { color: #D4182A; }
+  .actions { display: flex; gap: 12px; align-items: center; }
+  .icon-btn { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 8px; background: transparent; border: none; cursor: pointer; color: rgba(255,255,255,0.5); transition: background 0.15s, color 0.15s; }
+  .icon-btn:hover { background: rgba(255,255,255,0.06); color: #fff; }
+  .cart-btn { background: #D4182A; color: #fff; font-size: 12px; font-weight: 700; padding: 0 14px; height: 34px; border-radius: 6px; border: none; cursor: pointer; letter-spacing: 0.06em; display: flex; align-items: center; gap: 6px; }
+  .cart-count { background: #fff; color: #D4182A; width: 16px; height: 16px; border-radius: 50%; font-size: 9px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+</style>
+</head>
+<body>
+  <nav>
+    <div class="logo">STEF <span>VISION</span></div>
+    <div class="links">
+      <a href="#" class="active">DROPS</a>
+      <a href="#">COLEÇÃO</a>
+      <a href="#">LOOKS</a>
+      <a href="#">SOBRE</a>
+    </div>
+    <div class="actions">
+      <button class="icon-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></button>
+      <button class="icon-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      <button class="cart-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg> <span class="cart-count">3</span></button>
+    </div>
+  </nav>
+</body>
+</html>

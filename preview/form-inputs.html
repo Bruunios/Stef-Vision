@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0A0A0A; padding: 20px; font-family: 'DM Sans', sans-serif; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; margin-bottom: 12px; }
+  label { font-size: 11px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: rgba(255,255,255,0.4); display: block; margin-bottom: 5px; }
+  input, select { background: #1A1A2E; border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; color: #fff; font-family: 'DM Sans', sans-serif; font-size: 14px; padding: 10px 14px; outline: none; width: 180px; }
+  input::placeholder { color: rgba(255,255,255,0.3); }
+  input:focus { border-color: #D4182A; box-shadow: 0 0 0 3px rgba(212,24,42,0.15); }
+  input.error { border-color: #EF4444; }
+  select { appearance: none; }
+  .search { display: flex; background: #1A1A2E; border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; align-items: center; padding: 0 12px; gap: 8px; width: 220px; }
+  .search input { background: none; border: none; padding: 10px 0; box-shadow: none; width: 100%; }
+  .search svg { color: rgba(255,255,255,0.3); flex-shrink:0; }
+</style>
+</head>
+<body>
+  <div class="row">
+    <div><label>Default</label><input type="text" placeholder="Buscar produto..."></div>
+    <div><label>Focus</label><input type="text" value="Camiseta" style="border-color:#D4182A;box-shadow:0 0 0 3px rgba(212,24,42,0.15)"></div>
+    <div><label>Error</label><input type="text" class="error" value="Email inválido"></div>
+  </div>
+  <div class="row">
+    <div><label>Tamanho</label>
+      <select><option>Selecione</option><option>P</option><option>M</option><option>G</option><option>GG</option></select>
+    </div>
+    <div><label>Search</label>
+      <div class="search">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" placeholder="Pesquisar...">
+      </div>
+    </div>
+  </div>
+</body>
+</html>

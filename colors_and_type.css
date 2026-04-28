@@ -1,0 +1,232 @@
+/* ============================================================
+   STEF VISION — Design Tokens
+   colors_and_type.css
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Raleway:wght@300;400;500;600&family=Barlow+Semi+Condensed:wght@400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* ============================================================
+   BASE COLOR PALETTE
+   ============================================================ */
+:root {
+  /* Brand */
+  --color-red:          #D4182A;
+  --color-red-light:    #FF3347;
+  --color-red-dark:     #A01020;
+  --color-red-muted:    rgba(212, 24, 42, 0.15);
+
+  --color-navy:         #12143E;
+  --color-navy-light:   #1E2060;
+  --color-navy-dark:    #0A0B22;
+
+  --color-pink:         #FF6BA0;
+  --color-pink-light:   #FFB3CD;
+  --color-pink-muted:   rgba(255, 107, 160, 0.15);
+
+  /* Neutrals */
+  --color-black:        #0A0A0A;
+  --color-surface-1:    #111118;
+  --color-surface-2:    #1A1A2E;
+  --color-surface-3:    #222238;
+  --color-border:       rgba(255, 255, 255, 0.08);
+  --color-border-strong:rgba(255, 255, 255, 0.16);
+
+  --color-white:        #FFFFFF;
+  --color-off-white:    #F5F5F7;
+  --color-light-bg:     #F0F0F4;
+  --color-light-border: rgba(0, 0, 0, 0.08);
+
+  /* Text */
+  --color-fg-1:         #FFFFFF;
+  --color-fg-2:         rgba(255, 255, 255, 0.75);
+  --color-fg-3:         rgba(255, 255, 255, 0.45);
+  --color-fg-4:         rgba(255, 255, 255, 0.25);
+
+  /* Semantic */
+  --color-success:      #22C55E;
+  --color-warning:      #F59E0B;
+  --color-error:        #EF4444;
+  --color-info:         #3B82F6;
+
+  /* ============================================================
+     TYPOGRAPHY
+     ============================================================ */
+
+  /* Font Families */
+  /* Hero/display headlines — futuristic, tech, motorsport feel */
+  --font-display:  'Rajdhani', ui-sans-serif, system-ui, sans-serif;
+  /* Section labels & elegant headings — light, wide-spaced */
+  --font-elegant:  'Raleway', ui-sans-serif, system-ui, sans-serif;
+  /* Product names, tags, UI labels — condensed, efficient */
+  --font-label:    'Barlow Semi Condensed', ui-sans-serif, system-ui, sans-serif;
+  /* Body copy & UI text */
+  --font-body:     'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono:     'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  /* Purple accent (from DESTAQUES section heading style) */
+  --color-purple:       #7C6FCF;
+  --color-purple-light: #A599E8;
+  --color-purple-muted: rgba(124,111,207,0.15);
+
+  /* Font Sizes */
+  --text-hero:     4.5rem;    /* 72px */
+  --text-h1:       3rem;      /* 48px */
+  --text-h2:       2rem;      /* 32px */
+  --text-h3:       1.5rem;    /* 24px */
+  --text-h4:       1.25rem;   /* 20px */
+  --text-body-lg:  1.125rem;  /* 18px */
+  --text-body:     1rem;      /* 16px */
+  --text-sm:       0.875rem;  /* 14px */
+  --text-xs:       0.75rem;   /* 12px */
+
+  /* Line Heights */
+  --leading-tight:    1.1;
+  --leading-snug:     1.25;
+  --leading-normal:   1.5;
+  --leading-relaxed:  1.625;
+
+  /* Letter Spacing */
+  --tracking-tight:   -0.03em;
+  --tracking-normal:   0em;
+  --tracking-wide:     0.05em;
+  --tracking-wider:    0.1em;
+  --tracking-widest:   0.15em;
+
+  /* Font Weights */
+  --weight-regular:   400;
+  --weight-medium:    500;
+  --weight-semibold:  600;
+  --weight-bold:      700;
+  --weight-extrabold: 800;
+
+  /* ============================================================
+     SPACING SCALE (4px base)
+     ============================================================ */
+  --space-1:   0.25rem;   /* 4px  */
+  --space-2:   0.5rem;    /* 8px  */
+  --space-3:   0.75rem;   /* 12px */
+  --space-4:   1rem;      /* 16px */
+  --space-5:   1.25rem;   /* 20px */
+  --space-6:   1.5rem;    /* 24px */
+  --space-8:   2rem;      /* 32px */
+  --space-10:  2.5rem;    /* 40px */
+  --space-12:  3rem;      /* 48px */
+  --space-16:  4rem;      /* 64px */
+  --space-20:  5rem;      /* 80px */
+  --space-24:  6rem;      /* 96px */
+
+  /* ============================================================
+     BORDER RADIUS
+     ============================================================ */
+  --radius-sm:   4px;
+  --radius-md:   6px;
+  --radius-lg:   12px;
+  --radius-xl:   20px;
+  --radius-pill: 9999px;
+  --radius-circle: 50%;
+
+  /* ============================================================
+     SHADOWS
+     ============================================================ */
+  --shadow-xs:     0 1px 3px rgba(0,0,0,0.3);
+  --shadow-sm:     0 2px 8px rgba(0,0,0,0.4);
+  --shadow-md:     0 4px 16px rgba(0,0,0,0.5);
+  --shadow-lg:     0 8px 32px rgba(0,0,0,0.6);
+  --shadow-red:    0 4px 24px rgba(212,24,42,0.3);
+  --shadow-red-lg: 0 8px 48px rgba(212,24,42,0.4);
+  --shadow-glow:   0 0 24px rgba(212,24,42,0.35);
+
+  /* ============================================================
+     TRANSITIONS
+     ============================================================ */
+  --transition-fast:    0.1s ease-in-out;
+  --transition-base:    0.15s ease-in-out;
+  --transition-slow:    0.25s ease-in-out;
+  --transition-slower:  0.4s ease-in-out;
+
+  /* ============================================================
+     SEMANTIC ALIASES
+     ============================================================ */
+  --bg-primary:    var(--color-black);
+  --bg-surface:    var(--color-surface-2);
+  --bg-elevated:   var(--color-surface-3);
+
+  --text-primary:  var(--color-fg-1);
+  --text-secondary:var(--color-fg-2);
+  --text-tertiary: var(--color-fg-3);
+
+  --accent:        var(--color-red);
+  --accent-hover:  var(--color-red-light);
+  --accent-dim:    var(--color-red-muted);
+}
+
+/* ============================================================
+   SEMANTIC ELEMENT STYLES
+   ============================================================ */
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: var(--leading-normal);
+  color: var(--text-primary);
+  background: var(--bg-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1 {
+  font-family: var(--font-display);
+  font-size: var(--text-h1);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  color: var(--text-primary);
+}
+
+h2 {
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-tight);
+  color: var(--text-primary);
+}
+
+h3 {
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
+  color: var(--text-primary);
+}
+
+h4 {
+  font-family: var(--font-display);
+  font-size: var(--text-h4);
+  font-weight: var(--weight-semibold);
+  color: var(--text-primary);
+}
+
+p {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: var(--leading-relaxed);
+  color: var(--text-secondary);
+}
+
+code, pre, kbd {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+}
+
+/* Utility classes */
+.text-hero    { font-family: var(--font-display); font-size: var(--text-hero); font-weight: var(--weight-extrabold); line-height: var(--leading-tight); letter-spacing: var(--tracking-tight); }
+.text-h1      { font-family: var(--font-display); font-size: var(--text-h1); font-weight: var(--weight-bold); line-height: var(--leading-tight); letter-spacing: var(--tracking-tight); }
+.text-h2      { font-family: var(--font-display); font-size: var(--text-h2); font-weight: var(--weight-bold); line-height: var(--leading-snug); }
+.text-h3      { font-family: var(--font-display); font-size: var(--text-h3); font-weight: var(--weight-semibold); }
+.text-body-lg { font-family: var(--font-body); font-size: var(--text-body-lg); line-height: var(--leading-relaxed); }
+.text-body    { font-family: var(--font-body); font-size: var(--text-body); line-height: var(--leading-normal); }
+.text-sm      { font-family: var(--font-body); font-size: var(--text-sm); }
+.text-xs      { font-family: var(--font-body); font-size: var(--text-xs); letter-spacing: var(--tracking-wide); }
+.text-mono    { font-family: var(--font-mono); font-size: var(--text-sm); }
+.text-label   { font-family: var(--font-body); font-size: var(--text-xs); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-widest); text-transform: uppercase; }

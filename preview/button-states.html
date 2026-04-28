@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0A0A0A; padding: 20px; font-family: 'DM Sans', sans-serif; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+  .row-label { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.25); margin-bottom: 6px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; border-radius: 6px; font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; border: none; transition: all 0.15s ease-in-out; padding: 0 18px; height: 40px; white-space: nowrap; }
+  .btn-primary { background: #D4182A; color: #fff; }
+  .btn-primary:hover { background: #FF3347; box-shadow: 0 4px 20px rgba(212,24,42,0.4); }
+  .btn-secondary { background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.8); border: 1px solid rgba(255,255,255,0.12); }
+  .btn-outline { background: transparent; color: #D4182A; border: 1.5px solid #D4182A; }
+  .btn-ghost { background: transparent; color: rgba(255,255,255,0.6); border: none; }
+  .btn-sm { height: 32px; padding: 0 12px; font-size: 11px; border-radius: 4px; }
+  .btn-lg { height: 52px; padding: 0 28px; font-size: 15px; border-radius: 8px; }
+  .btn-disabled { background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.25); cursor: not-allowed; }
+</style>
+</head>
+<body>
+  <div class="row-label">Primary</div>
+  <div class="row">
+    <button class="btn btn-primary">COMPRAR AGORA</button>
+    <button class="btn btn-primary" style="background:#FF3347;box-shadow:0 4px 20px rgba(212,24,42,0.4)">HOVER</button>
+    <button class="btn btn-primary" style="transform:scale(0.97);background:#A01020">ACTIVE</button>
+    <button class="btn btn-disabled">ESGOTADO</button>
+  </div>
+  <div class="row-label">Variants</div>
+  <div class="row">
+    <button class="btn btn-secondary">VER LOOKS</button>
+    <button class="btn btn-outline">NOVA COLEÇÃO</button>
+    <button class="btn btn-ghost">Saiba mais</button>
+  </div>
+  <div class="row-label">Sizes</div>
+  <div class="row">
+    <button class="btn btn-primary btn-sm">SMALL</button>
+    <button class="btn btn-primary">DEFAULT</button>
+    <button class="btn btn-primary btn-lg">LARGE</button>
+  </div>
+</body>
+</html>

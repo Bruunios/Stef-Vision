@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0A0A0A; font-family: 'DM Sans', sans-serif; padding: 20px; }
+  .swatches { display: flex; gap: 8px; flex-wrap: wrap; }
+  .swatch { width: 90px; flex-shrink: 0; }
+  .swatch-color { height: 64px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.08); }
+  .swatch-name { font-size: 10px; font-weight: 600; color: rgba(255,255,255,0.45); margin-top: 6px; letter-spacing: 0.03em; }
+  .swatch-hex  { font-size: 11px; font-weight: 500; color: rgba(255,255,255,0.7); font-family: monospace; }
+</style>
+</head>
+<body>
+  <div class="swatches">
+    <div class="swatch"><div class="swatch-color" style="background:#0A0A0A"></div><div class="swatch-name">BLACK</div><div class="swatch-hex">#0A0A0A</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#111118"></div><div class="swatch-name">SURFACE 1</div><div class="swatch-hex">#111118</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#1A1A2E"></div><div class="swatch-name">SURFACE 2</div><div class="swatch-hex">#1A1A2E</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#222238"></div><div class="swatch-name">SURFACE 3</div><div class="swatch-hex">#222238</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:rgba(255,255,255,0.08)"></div><div class="swatch-name">BORDER</div><div class="swatch-hex">rgba 8%</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#FFFFFF"></div><div class="swatch-name">WHITE</div><div class="swatch-hex">#FFFFFF</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#F0F0F4"></div><div class="swatch-name">LIGHT BG</div><div class="swatch-hex">#F0F0F4</div></div>
+  </div>
+</body>
+</html>

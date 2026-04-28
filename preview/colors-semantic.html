@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0A0A0A; font-family: 'DM Sans', sans-serif; padding: 20px; }
+  .row { display: flex; gap: 8px; }
+  .chip { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 8px; background: #1A1A2E; border: 1px solid rgba(255,255,255,0.08); }
+  .dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+  .label { font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.7); }
+</style>
+</head>
+<body>
+  <div class="row">
+    <div class="chip"><div class="dot" style="background:#22C55E"></div><div class="label">Success</div></div>
+    <div class="chip"><div class="dot" style="background:#F59E0B"></div><div class="label">Warning</div></div>
+    <div class="chip"><div class="dot" style="background:#EF4444"></div><div class="label">Error</div></div>
+    <div class="chip"><div class="dot" style="background:#3B82F6"></div><div class="label">Info</div></div>
+    <div class="chip"><div class="dot" style="background:#D4182A"></div><div class="label">Accent</div></div>
+    <div class="chip"><div class="dot" style="background:#FF6BA0"></div><div class="label">Highlight</div></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0A0A0A; padding: 20px; font-family: 'DM Sans', sans-serif; }
+  .row { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  .logo-box { display: flex; align-items: center; justify-content: center; border-radius: 10px; border: 1px solid rgba(255,255,255,0.07); padding: 12px 20px; }
+  .wordmark { font-family: 'Syne', sans-serif; font-weight: 800; letter-spacing: -0.02em; line-height: 1; }
+  .img-logo { width: 80px; height: 80px; object-fit: contain; }
+  .label { font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.25); text-align: center; margin-top: 6px; }
+</style>
+</head>
+<body>
+  <div class="row">
+    <div>
+      <div class="logo-box" style="background:#0A0A0A">
+        <img class="img-logo" src="../assets/logo.png" alt="Stef Vision Logo">
+      </div>
+      <div class="label">Logo Principal</div>
+    </div>
+    <div>
+      <div class="logo-box" style="background:#fff">
+        <img class="img-logo" src="../assets/logo.png" alt="Stef Vision Logo">
+      </div>
+      <div class="label">Fundo Claro</div>
+    </div>
+    <div>
+      <div class="logo-box" style="background:#D4182A">
+        <span class="wordmark" style="font-size:22px;color:#fff">STEF<br>VISION</span>
+      </div>
+      <div class="label">Wordmark Red</div>
+    </div>
+    <div>
+      <div class="logo-box" style="background:#12143E">
+        <span class="wordmark" style="font-size:22px;color:#fff">STEF<br><span style="color:#D4182A">VISION</span></span>
+      </div>
+      <div class="label">Wordmark Navy</div>
+    </div>
+  </div>
+</body>
+</html>

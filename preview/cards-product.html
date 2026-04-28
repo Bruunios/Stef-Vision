@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Syne:wght@700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0A0A0A; padding: 20px; font-family: 'DM Sans', sans-serif; }
+  .cards { display: flex; gap: 14px; }
+  .card { width: 160px; background: #1A1A2E; border-radius: 12px; border: 1px solid rgba(255,255,255,0.07); overflow: hidden; cursor: pointer; transition: transform 0.15s ease, box-shadow 0.15s ease; }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 8px 32px rgba(212,24,42,0.2); }
+  .img { height: 130px; background: #0A0A14; display: flex; align-items: center; justify-content: center; position: relative; }
+  .img-placeholder { width: 60px; height: 60px; border-radius: 8px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center; }
+  .img-placeholder svg { color: rgba(255,255,255,0.15); }
+  .badge { position: absolute; top: 8px; left: 8px; font-size: 10px; font-weight: 700; letter-spacing: 0.06em; padding: 3px 7px; border-radius: 4px; text-transform: uppercase; }
+  .badge-new { background: #D4182A; color: #fff; }
+  .badge-sale { background: #FF6BA0; color: #fff; }
+  .heart { position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; border-radius: 50%; background: rgba(0,0,0,0.4); display: flex; align-items: center; justify-content: center; }
+  .heart svg { color: rgba(255,255,255,0.4); }
+  .info { padding: 10px 12px 12px; }
+  .name { font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.9); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cat { font-size: 10px; color: rgba(255,255,255,0.35); margin-bottom: 6px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .price-row { display: flex; align-items: baseline; gap: 6px; }
+  .price { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; color: #fff; }
+  .price-old { font-size: 11px; color: rgba(255,255,255,0.3); text-decoration: line-through; }
+</style>
+</head>
+<body>
+  <div class="cards">
+    <div class="card">
+      <div class="img">
+        <div class="img-placeholder"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></svg></div>
+        <span class="badge badge-new">NEW</span>
+        <div class="heart"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+      </div>
+      <div class="info"><div class="cat">Camisetas</div><div class="name">Tee Oversized Drop</div><div class="price-row"><span class="price">R$189</span></div></div>
+    </div>
+    <div class="card">
+      <div class="img" style="background:#14103A">
+        <div class="img-placeholder"></div>
+        <span class="badge badge-sale">-20%</span>
+        <div class="heart"><svg width="12" height="12" viewBox="0 0 24 24" fill="#FF6BA0" stroke="#FF6BA0" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+      </div>
+      <div class="info"><div class="cat">Calças</div><div class="name">Cargo Pant Street</div><div class="price-row"><span class="price">R$239</span><span class="price-old">R$299</span></div></div>
+    </div>
+    <div class="card" style="transform:translateY(-4px);box-shadow:0 8px 32px rgba(212,24,42,0.2)">
+      <div class="img" style="background:#1A0A10">
+        <div class="img-placeholder"></div>
+        <div class="heart"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+      </div>
+      <div class="info"><div class="cat">Acessórios</div><div class="name">Cap Logo Stef</div><div class="price-row"><span class="price">R$89</span></div></div>
+    </div>
+  </div>
+</body>
+</html>

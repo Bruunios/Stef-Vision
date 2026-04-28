@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catálogo de Peças</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --card-bg: #141414;
+    --card-hover: #1a1a1a;
+    --text: #e8e4df;
+    --text-muted: #8a8580;
+    --accent-gold: #c9a96e;
+    --accent-green: #4a7c59;
+    --accent-red: #9e3b3b;
+    --accent-blue: #3b5e9e;
+    --border: #2a2a2a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  .hero {
+    text-align: center;
+    padding: 80px 20px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(ellipse at center, rgba(201,169,110,0.06) 0%, transparent 60%);
+    animation: rotate 30s linear infinite;
+  }
+
+  @keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent-gold);
+    position: relative;
+    margin-bottom: 12px;
+  }
+
+  .hero p {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    font-weight: 300;
+  }
+
+  .divider {
+    width: 60px;
+    height: 1px;
+    background: var(--accent-gold);
+    margin: 30px auto;
+    opacity: 0.5;
+  }
+
+  .section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px 60px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .section-title .brand-tag {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    background: var(--accent-gold);
+    color: var(--bg);
+    padding: 4px 12px;
+    border-radius: 2px;
+    font-weight: 600;
+  }
+
+  .section-subtitle {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 32px;
+    font-weight: 300;
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+  }
+
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 32px;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  .card:hover {
+    background: var(--card-hover);
+    border-color: rgba(201,169,110,0.2);
+    transform: translateY(-2px);
+  }
+
+  .card:hover::before {
+    opacity: 1;
+  }
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px;
+  }
+
+  .card-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--text);
+  }
+
+  .card-ref {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+    font-weight: 300;
+    white-space: nowrap;
+    margin-left: 12px;
+    margin-top: 4px;
+  }
+
+  .specs {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .spec-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .spec-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent-gold);
+    min-width: 90px;
+    flex-shrink: 0;
+    padding-top: 2px;
+  }
+
+  .spec-value {
+    font-size: 0.85rem;
+    color: var(--text);
+    font-weight: 300;
+    line-height: 1.5;
+  }
+
+  .colors-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 16px;
+  }
+
+  .color-dot {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    position: relative;
+    cursor: default;
+    transition: transform 0.2s;
+  }
+
+  .color-dot:hover {
+    transform: scale(1.2);
+  }
+
+  .color-dot[title]::after {
+    content: attr(title);
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.2s;
+    pointer-events: none;
+    background: var(--bg);
+    padding: 2px 6px;
+    border-radius: 3px;
+  }
+
+  .color-dot:hover::after {
+    opacity: 1;
+  }
+
+  .card-desc {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    font-weight: 300;
+    line-height: 1.7;
+    border-top: 1px solid var(--border);
+    padding-top: 16px;
+    margin-top: 8px;
+    font-style: italic;
+  }
+
+  .image-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+    font-weight: 500;
+  }
+
+  .full-width-card {
+    grid-column: 1 / -1;
+  }
+
+  .footer {
+    text-align: center;
+    padding: 40px 20px 60px;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+  }
+
+  @media (max-width: 600px) {
+    .cards {
+      grid-template-columns: 1fr;
+    }
+    .card {
+      padding: 24px;
+    }
+    .hero {
+      padding: 50px 20px 40px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>Meu Acervo</h1>
+  <p>Catálogo detalhado de peças</p>
+  <div class="divider"></div>
+</div>
+
+<!-- SEÇÃO 1: BROOKSFIELD -->
+<div class="section">
+  <h2 class="section-title">
+    Camisetas Listradas
+    <span class="brand-tag">Brooksfield</span>
+  </h2>
+  <p class="section-subtitle">Imagens 1, 6 e 8 — T-Shirts em algodão com listras verticais e logo bordado</p>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="card-header">
+        <span class="card-name">T-Shirt Gola Careca Listrada</span>
+        <span class="card-ref">Fotos 1 &amp; 6</span>
+      </div>
+      <div class="specs">
+        <div class="spec-row">
+          <span class="spec-label">Modelo</span>
+          <span class="spec-value">Camiseta Manga Curta Gola Careca Listrada</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-label">Composição</span>
+          <span class="spec-value">100% Algodão (meia malha penteada)</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-label">Modelagem</span>
+          <span class="spec-value">Reta (Regular Fit), manga curta</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-label">Estampa</span>
+          <span class="spec-value">Listras verticais largas em contraste com fundo sólido, detalhe de listras duplas e simples alternadas</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-label">Detalhes</span>
+          <span class="spec-value">Logo bordado (beija-flor) no peito esquerdo, gola careca com acabamento interno contrastante, etiqueta dourada na gola</span>
+        </div>
+      </div>
+      <p class="image-label">Cores identificadas nas fotos</p>
+      <div class="colors-row">
+        <div class="color-dot" style="background: #1a4d8f;" title="Azul Royal"></div>
+        <div class="color-dot" style="background: #0f6b3a;" title="Verde Bandeira"></div>
+        <div class="color-dot" style="background: #1a1a2e;" title="Marinho/Creme"></div>
+        <div class="color-dot" style="background: #f5f0e8;" title="Branco"></div>
+      </div>
+      <p class="card-desc">Camiseta clássica da Brooksfield com design de listras verticais que alongam a silhueta. Confeccionada em algodão penteado 100%, oferece toque macio e alta respirabilidade. Você possui 4 variações de cor: azul royal com listras brancas, verde bandeira com listras brancas, marinho com listras creme/amarelas, e branco com listras azuis finas.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="card-name">T-Shirt Gola Careca Listrada (variação horizontal)</span>
+        <span class="card-ref">Foto 8</span>
+      </div>
+      <div class="specs">
+        <div class="spec-row">
+          <span class="spec-label">Modelo</span>
+          <span class="spec-value">Camiseta Manga Curta Gola Careca Listrada — mesmo modelo, padrão vertical</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-label">Composição</span>
+          <span class="spec-value">100% Algodão (meia malha penteada)</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-label">Observação</span>
+          <span class="spec-value">Mesma linha das fotos 1 e 6, vista em ângulo aproximado. Confirmação das cores verde, azul royal, branco e marinho/creme.</span>
+        </div>
+      </div>
+      <p class="card-desc">A foto 8 mostra de perto as mesmas peças Brooksfield das fotos 1 e 6, permitindo ver a qualidade do tecido em malha penteada e o acabamento da gola careca com contraste interno. O logo bordado do beija-flor aparece discreto no peito.</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- SEÇÃO 2: LACOSTE POLOS -->
+<div class="section">
+  <h2 class="section-title">
+    Polo L.12.12 Classic Fit
+    <span class="brand-tag">Lacoste</span>
+  </h2>
+  <p class="section-subtitle">Imagens 2 e 3 — Polos clássicas em Petit Piqué de algodão</p>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="card-header">
+        <span class="card-name">Polo L.12.12 Original Classic Fit</span>
+        <span class="card-ref">Ref. L1212</span>
+      </div>
+      <div class="specs">
+        <div class="spec-row">
+          <span class="spec-label">Modelo</span>
+          <span class="spec-value">L.12.12 Original — o primeiro polo da história, criado em 1933</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-label">Composição</span>
+          <span class="spec-value">100% Algodão Petit Piqué (Nominated Cotton™)</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-label">Tecido</span>
+          <span class="spec-value">Petit Piqué — malha texturizada exclusiva Lacoste, souple, respirável e elegante. Tricotada com dois níveis de tensão para maior durabilidade.</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-label">Modelagem</span>
+          <span class="spec-value">Classic Fit (corte reto e confortável)</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-label">Detalhes</span>
+          <span class="spec-value">Gola polo canelada, abertura com 2 botões de madrepérola genuína, logo crocodilo verde bordado no peito (2.367 pontos de bordado), acabamento canelado nas mangas</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-label">Significado</span>
+          <span class="spec-value">L = Lacoste, 1 = código do tecido Petit Piqué, 2 = mangas curtas, 12 = foram feitos 12 protótipos antes do modelo final</span>
+        </div>
+      </div>
+      <p class="image-label">Cores identificadas nas fotos</p>
+      <div class="colors-row">
+        <div class="color-dot" style="background: #f5f0e8;" title="Branco"></div>
+        <div class="color-dot" style="background: #cc2233;" title="Vermelho"></div>
+        <div class="color-dot" style="background: #1a1a1a;" title="Preto"></div>
+      </div>
+      <p class="card-desc">A polo mais icônica do mundo. Nas fotos 2 e 3, aparecem 3 cores: branco, vermelho e preto. Todas em corte classic fit com o crocodilo verde bordado no peito esquerdo. O Petit Piqué é um tecido exclusivo da Lacoste — leve, texturizado e extremamente durável, mantendo a qualidade por anos. Os botões são de madrepérola autêntica, herança das camisas sociais masculinas.</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- SEÇÃO 3: LACOSTE CAMISETAS -->
+<div class="section">
+  <h2 class="section-title">
+    Camiseta Logo Grande
+    <span class="brand-tag">Lacoste</span>
+  </h2>
+  <p class="section-subtitle">Imagem 7 — T-Shirts com estampa grande do crocodilo e escrita Lacoste</p>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="card-header">
+        <span class="card-name">Camiseta em Algodão com Logo Crocodilo Grande</span>
+        <span class="card-ref">Ref. TH1285 / TH1218</span>
+      </div>
+      <div class="specs">
+        <div class="spec-row">
+          <span class="spec-label">Modelo</span>
+          <span class="spec-value">Camiseta Core Originals com Crocodilo e Escrita Lacoste</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-label">Composição</span>
+          <span class="spec-value">100% Algodão (jérsei de algodão grosso)</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-label">Tecido</span>
+          <span class="spec-value">Jersey de algodão grosso com drapeado natural — toque macio e boa estrutura</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-label">Modelagem</span>
+          <span class="spec-value">Regular Fit (corte reto)</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-label">Detalhes</span>
+          <span class="spec-value">Gola careca em ribana, estampa acolchoada/texturizada com escrito "LACOSTE" e crocodilo grande efeito 3D no peito, crocodilo clássico bordado</span>
+        </div>
+      </div>
+      <p class="image-label">Cores identificadas na foto</p>
+      <div class="colors-row">
+        <div class="color-dot" style="background: #1a2744;" title="Marinho"></div>
+        <div class="color-dot" style="background: #b01830;" title="Vermelho"></div>
+        <div class="color-dot" style="background: #f5f0e8;" title="Branco"></div>
+      </div>
+      <p class="card-desc">Camiseta statement da Lacoste com estampa oversized do logo e crocodilo no centro do peito. Confeccionada em jersey de algodão 100% com gramatura mais pesada que uma camiseta convencional, oferecendo caimento estruturado. Você possui 3 variações: marinho (com logo branco e crocodilo verde/vermelho), vermelho (com logo branco e crocodilo verde), e branco (com logo verde e crocodilo verde). Ideal para looks casuais com personalidade.</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- SEÇÃO 4: ALEATORY -->
+<div class="section">
+  <h2 class="section-title">
+    Camisetas Listradas
+    <span class="brand-tag">Aleatory</span>
+  </h2>
+  <p class="section-subtitle">Imagens 4 e 5 — T-Shirts listradas em malha de algodão com poliéster</p>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="card-header">
+        <span class="card-name">Camiseta Listrada Trade / Camp / Fifty</span>
+        <span class="card-ref">Fotos 4 &amp; 5</span>
+      </div>
+      <div class="specs">
+        <div class="spec-row">
+          <span class="spec-label">Modelo</span>
+          <span class="spec-value">Camiseta Masculina Aleatory Listrada (linha Trade / Camp / Fifty — variações de estampa da mesma família)</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-label">Composição</span>
+          <span class="spec-value">60% Algodão + 40% Poliéster (malha mista)</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-label">Tecido</span>
+          <span class="spec-value">Malha blend — a mistura com poliéster confere maior resistência a deformações, secagem rápida e retenção de cor, enquanto o algodão garante toque macio e conforto térmico</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-label">Modelagem</span>
+          <span class="spec-value">Reta (Regular Fit), manga curta</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-label">Gola</span>
+          <span class="spec-value">Careca com acabamento canelado</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-label">Detalhes</span>
+          <span class="spec-value">Logo bordado do jogador de golfe no peito esquerdo (em branco ou vermelho conforme a cor da peça), etiqueta pendurada com tag da marca, listras horizontais largas em blocos de cor</span>
+        </div>
+      </div>
+      <p class="image-label">Cores/Combinações identificadas nas fotos</p>
+      <div class="colors-row">
+        <div class="color-dot" style="background: linear-gradient(135deg, #1a2744 50%, #cc2233 50%);" title="Marinho + Vermelho"></div>
+        <div class="color-dot" style="background: linear-gradient(135deg, #1a2744 50%, #d4cfc0 50%);" title="Marinho + Bege"></div>
+        <div class="color-dot" style="background: linear-gradient(135deg, #5a8a5c 50%, #1a2744 50%);" title="Verde + Marinho"></div>
+        <div class="color-dot" style="background: linear-gradient(135deg, #1a2744 50%, #d4cfc0 50%);" title="Marinho + Creme"></div>
+        <div class="color-dot" style="background: linear-gradient(135deg, #cc2233 50%, #1a2744 50%);" title="Vermelho + Marinho"></div>
+      </div>
+      <p class="card-desc">Coleção de camisetas listradas da Aleatory com padrão de blocos horizontais largos. As peças novas (todas com etiqueta) apresentam combinações de cores sofisticadas, sempre com marinho como cor base, contrastando com vermelho, bege, verde e creme. A composição 60/40 algodão-poliéster é a assinatura da linha casual da Aleatory, oferecendo durabilidade superior ao algodão puro com manutenção mais prática. Nas fotos 4 e 5, são aproximadamente 6 a 7 unidades em variações distintas de listras e cores.</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- RESUMO -->
+<div class="section">
+  <h2 class="section-title">Resumo do Acervo</h2>
+  <div class="divider" style="margin: 16px 0 32px;"></div>
+
+  <div class="cards">
+    <div class="card" style="text-align: center;">
+      <div style="font-family: 'Playfair Display', serif; font-size: 2.5rem; color: var(--accent-gold); margin-bottom: 4px;">3</div>
+      <div style="font-size: 0.75rem; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase;">Marcas</div>
+    </div>
+    <div class="card" style="text-align: center;">
+      <div style="font-family: 'Playfair Display', serif; font-size: 2.5rem; color: var(--accent-gold); margin-bottom: 4px;">~16</div>
+      <div style="font-size: 0.75rem; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase;">Peças Totais</div>
+    </div>
+    <div class="card" style="text-align: center;">
+      <div style="font-family: 'Playfair Display', serif; font-size: 2.5rem; color: var(--accent-gold); margin-bottom: 4px;">4</div>
+      <div style="font-size: 0.75rem; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase;">Modelos Diferentes</div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  Catálogo gerado com base nas imagens fornecidas · Abril 2026
+</div>
+
+</body>
+</html>
