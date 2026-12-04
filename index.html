@@ -1,9 +1,365 @@
 <!DOCTYPE html>
-<html>
+<html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta http-equiv="refresh" content="0; url=ui_kits/website/index.html">
-  <title>Stef Vision</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Stef Vision — moda de rua feita pra quem não passa despercebido. Lacoste, Brooksfield e Aleatory com drops toda semana.">
+<meta name="theme-color" content="#0F1235">
+<title>Stef Vision — Vista o que você é.</title>
+
+<meta property="og:title" content="Stef Vision — Vista o que você é.">
+<meta property="og:description" content="Moda de rua com identidade. Drops exclusivos toda semana.">
+<meta property="og:image" content="img/logo.webp">
+
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Barlow+Semi+Condensed:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/logo.webp">
+<link rel="stylesheet" href="style.css">
+<script>
+  // Mostra o preloader só se o visitante não pediu menos movimento; se algo falhar, libera em 4s.
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('anim');
+    setTimeout(function () { if (!window.__animReady) document.documentElement.classList.remove('anim'); }, 4000);
+  }
+</script>
 </head>
-<body></body>
+<body>
+
+<!-- ===== PRELOADER ===== -->
+<div class="preloader" aria-hidden="true">
+  <div class="pre-panel pre-red"></div>
+  <div class="pre-panel pre-navy">
+    <div class="pre-word"><span>S</span><span>T</span><span>E</span><span>F</span>&nbsp;<em><span>V</span><span>I</span><span>S</span><span>I</span><span>O</span><span>N</span></em></div>
+    <div class="pre-count"><span class="pre-num">0</span>%</div>
+  </div>
+</div>
+
+<!-- Cursor personalizado (desktop) -->
+<div class="cursor-dot" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"><span class="cursor-label">Ver</span></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="scroll-progress" aria-hidden="true"></div>
+
+<!-- ===== HEADER ===== -->
+<header class="header" id="header">
+  <div class="container header-inner">
+    <a href="#top" class="brand" aria-label="Stef Vision - início">STEF <span>VISION</span></a>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="#drops">Drops</a>
+      <a href="#lookbook">Lookbook</a>
+      <a href="#marcas">Marcas</a>
+      <a href="#catalogo">Catálogo</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="search-open" aria-label="Buscar produtos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      </button>
+      <button class="icon-btn" id="wish-open" aria-label="Favoritos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8Z"/></svg>
+        <span class="count-badge pink" id="wish-count" hidden>0</span>
+      </button>
+      <button class="cart-btn magnetic" id="cart-open" aria-label="Abrir carrinho">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="cart-label">Carrinho</span>
+        <span class="cart-count" id="cart-count">0</span>
+      </button>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-grid-lines" aria-hidden="true"></div>
+    <div class="hero-bg-word" aria-hidden="true">STEF</div>
+
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <span class="pill" data-hero><i class="dot"></i> Nova coleção • Drops toda semana</span>
+        <h1 class="hero-title" aria-label="Vista o que você é.">
+          <span class="line" aria-hidden="true"><span class="split">VISTA O</span></span>
+          <span class="line" aria-hidden="true"><span class="split red">QUE</span></span>
+          <span class="line" aria-hidden="true"><span class="split">VOCÊ É.</span></span>
+        </h1>
+        <p class="hero-desc" data-hero>Moda de rua feita pra quem não passa despercebido. Peças originais das marcas que você curte, com drops exclusivos toda semana.</p>
+        <div class="hero-ctas" data-hero>
+          <a href="#catalogo" class="btn btn-red magnetic">Ver catálogo <span class="btn-arrow">→</span></a>
+          <a href="https://www.instagram.com/stef.vision/" target="_blank" rel="noopener" class="btn btn-ghost">@stef.vision</a>
+        </div>
+        <div class="hero-stats" data-hero>
+          <div><strong><span data-count="2.4" data-decimals="1">0</span>k+</strong><span>Clientes</span></div>
+          <div><strong><span data-count="100">0</span>+</strong><span>Produtos</span></div>
+          <div><strong><span data-count="48">0</span>h</strong><span>Entrega</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="burst" aria-hidden="true"></div>
+        <div class="halo" aria-hidden="true"></div>
+        <div class="logo-stage" id="logo-stage">
+          <img src="img/logo.webp" alt="Stef Vision" class="hero-logo" width="780" height="879">
+        </div>
+        <svg class="spark s1" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.6 6.6 5.4 11.4 12 12-6.6.6-11.4 5.4-12 12-.6-6.6-5.4-11.4-12-12C6.6 11.4 11.4 6.6 12 0Z"/></svg>
+        <svg class="spark s2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.6 6.6 5.4 11.4 12 12-6.6.6-11.4 5.4-12 12-.6-6.6-5.4-11.4-12-12C6.6 11.4 11.4 6.6 12 0Z"/></svg>
+        <svg class="spark s3" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.6 6.6 5.4 11.4 12 12-6.6.6-11.4 5.4-12 12-.6-6.6-5.4-11.4-12-12C6.6 11.4 11.4 6.6 12 0Z"/></svg>
+        <svg class="spark s4" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.6 6.6 5.4 11.4 12 12-6.6.6-11.4 5.4-12 12-.6-6.6-5.4-11.4-12-12C6.6 11.4 11.4 6.6 12 0Z"/></svg>
+
+        <button class="float-card fc-1" data-open="6" data-hero>
+          <img src="img/camisaPolo_ver_ft1.webp" alt="">
+          <span><small>Drop exclusivo</small><b>Polo L.12.12</b><em>R$ 84,99</em></span>
+        </button>
+        <button class="float-card fc-2" data-open="8" data-hero>
+          <img src="img/laco_azul_ft1.webp" alt="">
+          <span><small>New</small><b>Crocodilo Logo</b><em>R$ 84,99</em></span>
+        </button>
+      </div>
+    </div>
+
+    <a href="#drops" class="scroll-cue" aria-label="Rolar para os drops" data-hero><span></span></a>
+  </section>
+
+  <!-- ===== FAIXAS CRUZADAS ===== -->
+  <div class="tapes" aria-hidden="true">
+    <div class="tape tape-red"><div class="tape-track">
+      <span>Peças 100% originais</span><i>✦</i><span>Drops toda semana</span><i>✦</i><span>Envio rápido pra todo BR</span><i>✦</i><span>Parcelamento sem juros</span><i>✦</i><span>Estoque limitado</span><i>✦</i>
+      <span>Peças 100% originais</span><i>✦</i><span>Drops toda semana</span><i>✦</i><span>Envio rápido pra todo BR</span><i>✦</i><span>Parcelamento sem juros</span><i>✦</i><span>Estoque limitado</span><i>✦</i>
+    </div></div>
+    <div class="tape tape-navy"><div class="tape-track reverse">
+      <span>Curadoria de marcas top</span><i>✦</i><span>Qualidade garantida</span><i>✦</i><span>Chama no direct</span><i>✦</i><span>Estilo que fala por você</span><i>✦</i><span>As melhores peças estão aqui</span><i>✦</i>
+      <span>Curadoria de marcas top</span><i>✦</i><span>Qualidade garantida</span><i>✦</i><span>Chama no direct</span><i>✦</i><span>Estilo que fala por você</span><i>✦</i><span>As melhores peças estão aqui</span><i>✦</i>
+    </div></div>
+  </div>
+
+  <!-- ===== DROPS ===== -->
+  <section class="section drops" id="drops">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="kicker" data-reveal>✦ Novidades</span>
+          <h2 class="section-title" data-reveal>Drops da <span class="red">semana</span></h2>
+        </div>
+        <a href="#catalogo" class="link-arrow" data-reveal>Ver tudo <span>→</span></a>
+      </div>
+      <div class="product-grid" id="drops-grid"></div>
+    </div>
+  </section>
+
+  <!-- ===== MARQUEE GIGANTE ===== -->
+  <div class="big-marquee" aria-hidden="true">
+    <div class="big-track" id="big-track">
+      <span>NEW DROP</span><i>✦</i><span class="outline">STEF VISION</span><i>✦</i><span>NEW DROP</span><i>✦</i><span class="outline">STEF VISION</span><i>✦</i>
+      <span>NEW DROP</span><i>✦</i><span class="outline">STEF VISION</span><i>✦</i><span>NEW DROP</span><i>✦</i><span class="outline">STEF VISION</span><i>✦</i>
+    </div>
+  </div>
+
+  <!-- ===== LOOKBOOK (fixa e troca as cores) ===== -->
+  <section class="lookbook" id="lookbook">
+    <div class="look-pin">
+      <div class="look-bg" aria-hidden="true"></div>
+      <div class="container look-inner">
+        <div class="look-text">
+          <span class="kicker light">✦ Lookbook</span>
+          <h2 class="look-title">Polo<br>L.12.12</h2>
+          <div class="look-color-wrap"><span class="look-color" id="look-color">Branco</span></div>
+          <p class="look-desc">O primeiro polo da história, criado em 1933. Algodão Petit Piqué, Classic Fit e o crocodilo bordado no peito.</p>
+          <div class="look-actions">
+            <button class="btn btn-red magnetic" id="look-open" data-open="5">Ver peça — R$ 84,99</button>
+            <span class="look-count"><b id="look-index">01</b> / 03</span>
+          </div>
+        </div>
+        <div class="look-media">
+          <div class="look-frame">
+            <img src="img/camisaPolo_bran_ft3.webp" alt="Polo L.12.12 Branco" class="look-img" data-i="0">
+            <img src="img/camisaPolo_ver_ft3.webp" alt="Polo L.12.12 Vermelho" class="look-img" data-i="1">
+            <img src="img/camisaPolo_preta_ft3.webp" alt="Polo L.12.12 Preto" class="look-img" data-i="2">
+          </div>
+          <div class="look-dots"><i class="active"></i><i></i><i></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MARCAS ===== -->
+  <section class="section brands" id="marcas">
+    <div class="container">
+      <span class="kicker" data-reveal>✦ Curadoria</span>
+      <h2 class="section-title" data-reveal>As marcas que <span class="red">você curte</span></h2>
+      <ul class="brand-list">
+        <li><button class="brand-row" data-brand="Lacoste" data-img="img/laco_ver_ft3.webp"><span class="br-num">01</span><span class="br-name">Lacoste</span><span class="br-meta">Polos & camisetas</span><span class="br-arrow">→</span></button></li>
+        <li><button class="brand-row" data-brand="Brooksfield" data-img="img/bf_azul_ft3.webp"><span class="br-num">02</span><span class="br-name">Brooksfield</span><span class="br-meta">T-shirts listradas</span><span class="br-arrow">→</span></button></li>
+        <li><button class="brand-row" data-brand="Aleatory" data-img="img/alea_verm_ft1.webp"><span class="br-num">03</span><span class="br-name">Aleatory</span><span class="br-meta">Camisetas listradas</span><span class="br-arrow">→</span></button></li>
+      </ul>
+    </div>
+    <div class="brand-preview" aria-hidden="true"><img src="" alt=""></div>
+  </section>
+
+  <!-- ===== CATÁLOGO ===== -->
+  <section class="section catalog" id="catalogo">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="kicker" data-reveal>✦ Loja</span>
+          <h2 class="section-title" data-reveal>Catálogo <span class="cat-total" id="cat-total"></span></h2>
+        </div>
+      </div>
+
+      <div class="filters" data-reveal>
+        <div class="filter-group" id="cat-filter" role="tablist" aria-label="Categoria"></div>
+        <div class="filter-group" id="brand-filter" aria-label="Marca"></div>
+        <label class="sort">
+          <span>Ordenar</span>
+          <select id="sort-select">
+            <option value="default">Destaques</option>
+            <option value="new">Novidades</option>
+            <option value="price-asc">Menor preço</option>
+            <option value="price-desc">Maior preço</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="product-grid" id="catalog-grid"></div>
+      <p class="empty-msg" id="empty-msg" hidden>Nenhuma peça encontrada com esses filtros.</p>
+    </div>
+  </section>
+
+  <!-- ===== CTA INSTAGRAM ===== -->
+  <section class="cta" id="contato">
+    <div class="container cta-inner">
+      <img src="img/logo-sm.webp" alt="" class="cta-sticker" aria-hidden="true" loading="lazy">
+      <span class="kicker light" data-reveal>✦ Atendimento</span>
+      <h2 class="cta-title">
+        <span class="line"><span class="split-cta">Chama no</span></span>
+        <span class="line"><span class="split-cta red">direct.</span></span>
+      </h2>
+      <p data-reveal>Tira dúvida de tamanho, pede foto extra ou fecha seu pedido direto com a gente.</p>
+      <div class="cta-actions" data-reveal>
+        <a href="https://ig.me/m/stef.vision" target="_blank" rel="noopener" class="btn btn-insta magnetic">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1.1.4 2.2.1 1.3.1 1.7.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1.1.4-2.2.4-1.3.1-1.7.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1.1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1.1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2Zm0 4.7a5.1 5.1 0 1 0 0 10.2 5.1 5.1 0 0 0 0-10.2Zm0 8.5a3.3 3.3 0 1 1 0-6.7 3.3 3.3 0 0 1 0 6.7Zm5.3-9.9a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4Z"/></svg>
+          Mandar mensagem
+        </a>
+        <a href="https://www.instagram.com/stef.vision/" target="_blank" rel="noopener" class="btn btn-ghost">Ver perfil</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="brand big">STEF <span>VISION</span></div>
+        <p>Moda de rua com identidade.<br>Feita pra quem não passa despercebido.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navegação</h4>
+        <a href="#drops">Drops</a><a href="#lookbook">Lookbook</a><a href="#marcas">Marcas</a><a href="#catalogo">Catálogo</a>
+      </div>
+      <div class="footer-col">
+        <h4>Ajuda</h4>
+        <span>Frete grátis acima de R$ 299</span><span>Devolução em 30 dias</span><span>Pagamento seguro</span>
+      </div>
+      <div class="footer-col">
+        <h4>Redes</h4>
+        <a href="https://www.instagram.com/stef.vision/" target="_blank" rel="noopener" class="insta-link">@stef.vision ↗</a>
+        <span>Drops toda semana. Não perde nenhum.</span>
+      </div>
+    </div>
+    <div class="footer-giant" aria-hidden="true">STEF VISION</div>
+    <div class="footer-bottom">
+      <span>© 2026 Stef Vision. Todos os direitos reservados.</span>
+      <span>Feito por Bruno Cicero</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== MODAL DO PRODUTO ===== -->
+<div class="modal" id="product-modal" role="dialog" aria-modal="true" aria-labelledby="pm-name" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-sheet">
+    <button class="modal-close" data-close aria-label="Fechar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <div class="pm-grid">
+      <div class="pm-gallery">
+        <div class="pm-main"><img id="pm-img" src="" alt=""></div>
+        <div class="pm-thumbs" id="pm-thumbs"></div>
+      </div>
+      <div class="pm-info">
+        <div class="pm-tags"><span id="pm-cat"></span><span id="pm-brand" class="tag-brand"></span><span id="pm-badge" class="tag-new" hidden>NEW</span></div>
+        <h3 id="pm-name"></h3>
+        <div class="pm-price" id="pm-price"></div>
+        <p class="pm-desc" id="pm-desc"></p>
+        <div class="pm-block">
+          <div class="pm-label"><span>Cor</span><span id="pm-color-name"></span></div>
+          <div class="pm-swatches" id="pm-swatches"></div>
+        </div>
+        <div class="pm-block">
+          <div class="pm-label"><span>Tamanho</span><span id="pm-size-hint" class="hint">Selecione um tamanho</span></div>
+          <div class="pm-sizes" id="pm-sizes"></div>
+        </div>
+        <div class="pm-buy">
+          <div class="qty">
+            <button id="pm-minus" aria-label="Diminuir">−</button>
+            <span id="pm-qty">1</span>
+            <button id="pm-plus" aria-label="Aumentar">+</button>
+          </div>
+          <button class="btn btn-red pm-add" id="pm-add">Adicionar ao carrinho</button>
+          <button class="pm-wish" id="pm-wish" aria-label="Favoritar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8Z"/></svg>
+          </button>
+        </div>
+        <ul class="pm-perks"><li>Frete grátis acima de R$ 299</li><li>Devolução em 30 dias</li><li>Pagamento seguro</li></ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CARRINHO ===== -->
+<div class="drawer" id="cart-drawer" aria-hidden="true">
+  <div class="drawer-backdrop" data-close-cart></div>
+  <aside class="drawer-panel" role="dialog" aria-label="Carrinho">
+    <div class="drawer-head">
+      <div><h3>Carrinho</h3><span id="cart-items-label">0 itens</span></div>
+      <button class="modal-close static" data-close-cart aria-label="Fechar carrinho">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="ship-bar" id="ship-bar"><p id="ship-text"></p><div class="ship-track"><span id="ship-fill"></span></div></div>
+    <div class="drawer-body" id="cart-body"></div>
+    <div class="drawer-foot" id="cart-foot">
+      <div class="row"><span>Subtotal</span><span id="cart-subtotal"></span></div>
+      <div class="row"><span>Frete</span><span id="cart-ship"></span></div>
+      <div class="row total"><span>Total</span><span id="cart-total"></span></div>
+      <button class="btn btn-red full" id="checkout">Finalizar pelo direct</button>
+      <p class="checkout-note">O resumo do pedido é copiado e o direct da Stef Vision abre pra você colar e enviar.</p>
+    </div>
+  </aside>
+</div>
+
+<!-- ===== BUSCA ===== -->
+<div class="search" id="search" hidden>
+  <div class="search-backdrop" data-close-search></div>
+  <div class="search-box">
+    <div class="search-input">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="search" id="search-input" placeholder="Buscar produtos, marcas…" autocomplete="off">
+      <button data-close-search aria-label="Fechar busca">Esc</button>
+    </div>
+    <div class="search-results" id="search-results"></div>
+  </div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script src="js/vendor/gsap.min.js" defer></script>
+<script src="js/vendor/ScrollTrigger.min.js" defer></script>
+<script src="js/vendor/SplitText.min.js" defer></script>
+<script src="js/vendor/lenis.min.js" defer></script>
+<script src="script.js" defer></script>
+</body>
 </html>
