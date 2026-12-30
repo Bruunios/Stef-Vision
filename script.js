@@ -45,7 +45,8 @@ const store = {
   set(v) { try { localStorage.setItem('sv_store', JSON.stringify(v)); } catch (e) {} }
 };
 const saved = store.get();
-let cart = Array.isArray(saved.cart) ? saved.cart.filter(i => byId(i.id) && SIZES.includes(i.size)) : [];
+let cart = Array.isArray(saved.cart) ? saved.cart.filter(i => i && byId(i.id) && SIZES.includes(i.size))
+  .map(i => ({ id: i.id, size: i.size, qty: Math.min(10, Math.max(1, parseInt(i.qty, 10) || 1)) })) : [];
 let wishlist = Array.isArray(saved.wishlist) ? saved.wishlist.filter(id => byId(id)) : [];
 const persist = () => store.set({ cart, wishlist });
 
